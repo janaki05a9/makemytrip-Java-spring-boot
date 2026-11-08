@@ -425,10 +425,13 @@ const BookHotelPage = () => {
                 )}
               </Dialog>
 
-              <button className="w-full text-blue-500 text-center">
-                14 More Options
+              <button
+                className="w-full text-blue-500 text-center"
+                onClick={() => router.push(`/room-selection?hotelId=${hotel.id}&hotelName=${hotel.hotelName}`)}
+           >
+                Select Room Type
               </button>
-            </div>
+              </div>
 
             {/* Rating Card */}
             <div className="bg-white rounded-xl shadow-lg p-6 mt-6">

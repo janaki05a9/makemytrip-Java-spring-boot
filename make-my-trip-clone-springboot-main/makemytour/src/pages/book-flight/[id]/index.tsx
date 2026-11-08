@@ -1,5 +1,4 @@
 import { useRouter } from "next/router";
-
 import {
   Plane,
   Luggage,
@@ -40,6 +39,7 @@ import { Label } from "@/components/ui/label";
 import { Users, Ticket } from "lucide-react";
 import SignupDialog from "@/components/SignupDialog";
 import Loader from "@/components/Loader";
+import { getDynamicPrice } from "@/utils/pricing";
 import { setUser } from "@/store";
 const BookFlightPage = () => {
   const router = useRouter();
@@ -158,7 +158,8 @@ const BookFlightPage = () => {
     );
   };
 
-  const totalPrice = flight?.price * quantity;
+  const { finalPrice, reason, increase } = getDynamicPrice(flight?.price);
+  const totalPrice = finalPrice * quantity;
   const totalTaxes = fareSummary?.taxes * quantity;
   const totalOtherServices = fareSummary?.otherServices * quantity;
   const totalDiscounts = fareSummary?.discounts * quantity;
@@ -267,11 +268,17 @@ const BookFlightPage = () => {
               </span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Taxes and Surcharges</span>
-              <span className="font-medium">
-                ₹ {totalTaxes.toLocaleString()}
-              </span>
+             <span className="text-gray-600">Base Fare</span>
+             <span className="font-medium">
+               ₹ {totalPrice.toLocaleString()}
+             </span>
+             </div>
+             {increase > 0 && (
+            <div className="flex justify-between items-center bg-orange-50 px-2 py-1 rounded">
+             <span className="text-orange-600 text-sm">⚡ {reason}</span>
+             <span className="text-orange-600 text-sm font-medium">+{increase}%</span>
             </div>
+          )}
             <div className="flex justify-between items-center">
               <span className="text-gray-600">Other Services</span>
               <span className="font-medium">
@@ -535,6 +542,22 @@ const BookFlightPage = () => {
                   </div>
                 </div>
               </div>
+              <button
+                onClick={() => router.push(`/price-history?name=${flight.flightName}&price=${flight.price}`)}
+                style={{ width: "100%", padding: "10px", marginBottom: "8px",
+                         backgroundColor: "white", color: "blue", border: "1px solid blue",
+                         borderRadius: "8px", cursor: "pointer", fontSize: "14px" }}
+              >
+                📊 View Price History
+              </button>
+              <button
+                onClick={() => router.push(`/price-freeze?name=${flight.flightName}&price=${finalPrice}`)}
+                style={{ width: "100%", padding: "10px", marginBottom: "8px",
+                         backgroundColor: "white", color: "green", border: "1px solid green",
+                         borderRadius: "8px", cursor: "pointer", fontSize: "14px" }}
+              >
+                 🔒 Freeze This Price
+              </button>
               <Dialog open={open} onOpenChange={setopem}>
                 <DialogTrigger asChild>
                   <Button className="w-full bg-red-600 text-white">

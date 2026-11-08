@@ -43,6 +43,9 @@ const Navbar = () => {
                 <Button variant="ghost" onClick={() => router.push("/flight-status")}>
                  Flight Status
                 </Button>
+                <Button variant="ghost" onClick={() => router.push("/recommendations")}>
+                  ✨  For You
+                </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button
