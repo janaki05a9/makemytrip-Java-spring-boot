@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@CrossOrigin(origins = "https://makemytour-eight.vercel.app")
 @RequestMapping("/seats")
 public class SeatSelectionController {
 
