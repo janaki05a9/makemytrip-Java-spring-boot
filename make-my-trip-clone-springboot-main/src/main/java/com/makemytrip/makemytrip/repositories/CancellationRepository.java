@@ -1,41 +1,12 @@
-package com.makemytrip.makemytrip.models;
+package com.makemytrip.makemytrip.repositories;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
-import java.time.LocalDateTime;
+import com.makemytrip.makemytrip.models.Cancellation;
+import org.springframework.data.mongodb.repository.MongoRepository;
+import java.util.List;
+import java.util.Optional;
 
-@Document(collection = "cancellations")
-public class Cancellation {
-    @Id
-    private String id;
-    private String bookingId;
-    private String userId;
-    private String reason;
-    private double originalAmount;
-    private double refundAmount;
-    private String refundStatus; // Pending, Processed, Completed
-    private LocalDateTime cancelledAt;
-    private LocalDateTime processedAt;
-    private LocalDateTime completedAt;
-
-    public String getId() { return id; }
-    public void setId(String id) { this.id = id; }
-    public String getBookingId() { return bookingId; }
-    public void setBookingId(String bookingId) { this.bookingId = bookingId; }
-    public String getUserId() { return userId; }
-    public void setUserId(String userId) { this.userId = userId; }
-    public String getReason() { return reason; }
-    public void setReason(String reason) { this.reason = reason; }
-    public double getOriginalAmount() { return originalAmount; }
-    public void setOriginalAmount(double originalAmount) { this.originalAmount = originalAmount; }
-    public double getRefundAmount() { return refundAmount; }
-    public void setRefundAmount(double refundAmount) { this.refundAmount = refundAmount; }
-    public String getRefundStatus() { return refundStatus; }
-    public void setRefundStatus(String refundStatus) { this.refundStatus = refundStatus; }
-    public LocalDateTime getCancelledAt() { return cancelledAt; }
-    public void setCancelledAt(LocalDateTime cancelledAt) { this.cancelledAt = cancelledAt; }
-    public LocalDateTime getProcessedAt() { return processedAt; }
-    public void setProcessedAt(LocalDateTime processedAt) { this.processedAt = processedAt; }
-    public LocalDateTime getCompletedAt() { return completedAt; }
-    public void setCompletedAt(LocalDateTime completedAt) { this.completedAt = completedAt; }
+public interface CancellationRepository extends MongoRepository<Cancellation, String> {
+    boolean existsByBookingId(String bookingId);
+    Optional<Cancellation> findByBookingId(String bookingId);
+    List<Cancellation> findByUserId(String userId);
 }
